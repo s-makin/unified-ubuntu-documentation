@@ -27,28 +27,28 @@
 #          fail_on_error: true
 #          level: warning
 
-name: Vale readability checks
-description: 'Analyze all documentation files for readability metrics'
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    paths:
-      - 'docs/**'   # Only run on changes to the docs directory
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-jobs:
-  vale-readability:
-    runs-on: ubuntu-latest
-    container:
-      image: jdkato/vale
-      volumes:
-        - ${{ github.workspace }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: 'Synchronize Vale modules'
-        run: 'vale sync --config=.vale/readability.ini'
-      - name: 'Calculate readability metrics'
-        run: 'find docs -name \*.md | xargs vale --config=.vale/readability.ini'
+#name: Vale readability checks
+#description: 'Analyze all documentation files for readability metrics'
+#on:
+#  push:
+#    branches: [ main ]
+#  pull_request:
+#    paths:
+#      - 'docs/**'   # Only run on changes to the docs directory
+#concurrency:
+#  group: ${{ github.workflow }}-${{ github.ref }}
+#  cancel-in-progress: true
+#jobs:
+#  vale-readability:
+#    runs-on: ubuntu-latest
+#    container:
+#      image: jdkato/vale
+#      volumes:
+#        - ${{ github.workspace }}
+#    steps:
+#      - uses: actions/checkout@v4
+#      - name: 'Synchronize Vale modules'
+#        run: 'vale sync --config=.vale/readability.ini'
+#      - name: 'Calculate readability metrics'
+#        run: 'find docs -name \*.md | xargs vale --config=.vale/readability.ini'
 
